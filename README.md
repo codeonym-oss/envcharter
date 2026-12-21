@@ -46,7 +46,13 @@ The format is defined in [SPEC.md](SPEC.md).
 
 ## Install
 
-Get the program and the editor plugins from the [latest release](https://github.com/codeonym-oss/envcharter/releases/latest):
+**VS Code:** install [envcharter](https://marketplace.visualstudio.com/items?itemName=codeonym-oss.envcharter) from the Marketplace. The program is included.
+
+```sh
+code --install-extension codeonym-oss.envcharter
+```
+
+**Command line, JetBrains IDEs, and VS Code without the Marketplace:** get the files from the [latest release](https://github.com/codeonym-oss/envcharter/releases/latest):
 
 | File | Install |
 |---|---|
