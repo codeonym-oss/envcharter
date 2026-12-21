@@ -46,18 +46,21 @@ The format is defined in [SPEC.md](SPEC.md).
 
 ## Install
 
-With Go 1.26 or later:
+Get the program and the editor plugins from the [latest release](https://github.com/codeonym-oss/envcharter/releases/latest):
+
+| File | Install |
+|---|---|
+| `envcharter-<os>-<arch>` | Put it on your `PATH` as `envcharter`, and make it executable. |
+| `envcharter-<platform>.vsix` | `code --install-extension <file>` |
+| `envcharter-jetbrains-<version>.zip` | Settings, Plugins, ⚙, "Install Plugin from Disk" |
+
+Or build the program with Go 1.26 or later:
 
 ```sh
 go install github.com/codeonym-oss/envcharter/cmd/envcharter@latest
 ```
 
-The editor plugins are not on a marketplace yet. Build them from a clone:
-
-```sh
-make vscode       # dist/envcharter.vsix, for code --install-extension
-make jetbrains    # editors/jetbrains/build/distributions/*.zip, for "Install Plugin from Disk"
-```
+To build the plugins from a clone, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Start
 
