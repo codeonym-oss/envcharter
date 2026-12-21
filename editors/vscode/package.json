@@ -4,6 +4,7 @@
   "description": "Contracts for env files: highlighting, validation, completion, secret generation and rotation for specs and the env files they describe.",
   "version": "0.0.0",
   "publisher": "codeonym-oss",
+  "icon": "icon.png",
   "license": "MIT",
   "repository": {
     "type": "git",
