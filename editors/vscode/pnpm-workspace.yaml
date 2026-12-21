@@ -1,0 +1,4 @@
+# esbuild needs its script to pick its program; vsce-sign is only for signing.
+allowBuilds:
+  esbuild: true
+  "@vscode/vsce-sign": false

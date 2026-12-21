@@ -1,0 +1,21 @@
+<idea-plugin>
+  <id>work.codeonym.envcharter</id>
+  <name>envcharter</name>
+  <vendor url="https://github.com/codeonym-oss">codeonym-oss</vendor>
+  <description><![CDATA[
+    <p>Contracts for env files. A <code>*.spec.env</code> file describes the env file next to it with
+    <code># @env</code> comments, and this plugin checks both as you type.</p>
+    <ul>
+      <li>Validation: missing, unfilled and malformed values, and values that must match across files.</li>
+      <li>Completion for directives and for references to keys in other files.</li>
+      <li>Navigation from a key to its spec, and quick fixes that generate secrets.</li>
+      <li>Actions above the lines they change: generate an env file, and rotate a secret with every copy of it.</li>
+    </ul>
+  ]]></description>
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.modules.lsp</depends>
+  <depends optional="true" config-file="envcharter-dotenv.xml">ru.adelf.idea.dotenv</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <platform.lsp.integrationProvider implementation="work.codeonym.envcharter.EnvcharterLspProvider"/>
+  </extensions>
+</idea-plugin>

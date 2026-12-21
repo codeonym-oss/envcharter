@@ -1,0 +1,38 @@
+[
+  {
+    "code": "E-TYPE",
+    "file": ".env.production.local",
+    "line": 1,
+    "key": "PORT"
+  },
+  {
+    "code": "E-FIXED",
+    "file": ".env.production.local",
+    "line": 2,
+    "key": "HOST"
+  },
+  {
+    "code": "E-SAME",
+    "file": ".env.production.local",
+    "line": 3,
+    "key": "COPY"
+  },
+  {
+    "code": "W-ORPHAN",
+    "file": ".env.production.local",
+    "line": 4,
+    "key": "NEW"
+  },
+  {
+    "code": "E-SAME",
+    "file": ".staging.env",
+    "line": 1,
+    "key": "COPY"
+  },
+  {
+    "code": "E-LEN",
+    "file": ".staging.env",
+    "line": 2,
+    "key": "SECRET"
+  }
+]

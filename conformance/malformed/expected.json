@@ -1,0 +1,87 @@
+[
+  {
+    "code": "E-SPEC",
+    "file": "app.spec.env",
+    "line": 1,
+    "key": "A"
+  },
+  {
+    "code": "E-SPEC",
+    "file": "app.spec.env",
+    "line": 3,
+    "key": "B"
+  },
+  {
+    "code": "E-SPEC",
+    "file": "app.spec.env",
+    "line": 5,
+    "key": "C"
+  },
+  {
+    "code": "E-SPEC",
+    "file": "app.spec.env",
+    "line": 7,
+    "key": "D"
+  },
+  {
+    "code": "E-SPEC",
+    "file": "app.spec.env",
+    "line": 9
+  },
+  {
+    "code": "E-SPEC",
+    "file": "app.spec.env",
+    "line": 13,
+    "key": "F"
+  },
+  {
+    "code": "E-SPEC",
+    "file": "app.spec.env",
+    "line": 14,
+    "key": "G"
+  },
+  {
+    "code": "E-SPEC",
+    "file": "app.spec.env",
+    "line": 16,
+    "key": "H"
+  },
+  {
+    "code": "E-TYPE",
+    "file": "app.spec.env",
+    "line": 18,
+    "key": "I"
+  },
+  {
+    "code": "E-SPEC",
+    "file": "app.spec.env",
+    "line": 19,
+    "key": "J"
+  },
+  {
+    "code": "E-SPEC",
+    "file": "app.spec.env",
+    "line": 21,
+    "key": "K"
+  },
+  {
+    "code": "E-SPEC",
+    "file": "app.spec.env",
+    "line": 23,
+    "key": "L"
+  },
+  {
+    "code": "E-SPEC",
+    "file": "app.spec.env",
+    "line": 25
+  },
+  {
+    "code": "E-SPEC",
+    "file": "app.spec.env",
+    "line": 26
+  },
+  {
+    "code": "E-NOFILE",
+    "file": "app.env"
+  }
+]

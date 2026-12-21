@@ -1,0 +1,49 @@
+[
+  {
+    "code": "E-MISSING",
+    "file": ".env",
+    "key": "REQUIRED"
+  },
+  {
+    "code": "E-TOKEN",
+    "file": ".env",
+    "line": 1,
+    "key": "UNFILLED"
+  },
+  {
+    "code": "E-TOKEN",
+    "file": ".env",
+    "line": 2,
+    "key": "EMBEDDED"
+  },
+  {
+    "code": "W-SUPPLY",
+    "file": ".env",
+    "line": 3,
+    "key": "VENDOR_KEY"
+  },
+  {
+    "code": "E-EMPTY",
+    "file": ".env",
+    "line": 5,
+    "key": "EMPTY"
+  },
+  {
+    "code": "E-FIXED",
+    "file": ".env",
+    "line": 7,
+    "key": "PINNED"
+  },
+  {
+    "code": "W-ORPHAN",
+    "file": ".env",
+    "line": 8,
+    "key": "EXTRA"
+  },
+  {
+    "code": "W-SUPPLY",
+    "file": ".env",
+    "line": 9,
+    "key": "VENDOR_COPY"
+  }
+]

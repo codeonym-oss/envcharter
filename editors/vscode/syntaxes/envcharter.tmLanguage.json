@@ -1,0 +1,23 @@
+{
+  "scopeName": "source.envcharter",
+  "patterns": [
+    { "match": "^\\s*#.*$", "name": "comment.line.number-sign.envcharter" },
+    {
+      "match": "^\\s*(export\\s+)?([A-Za-z_][A-Za-z0-9_]*)(=)(.*)$",
+      "captures": {
+        "1": { "name": "keyword.other.export.envcharter" },
+        "2": { "name": "variable.other.envcharter" },
+        "3": { "name": "keyword.operator.assignment.envcharter" },
+        "4": {
+          "patterns": [
+            { "match": "\\G\\s*'[^']*'", "name": "string.quoted.single.envcharter" },
+            { "match": "\\G\\s*\"[^\"]*\"", "name": "string.quoted.double.envcharter" },
+            { "match": "\\s#.*$", "name": "comment.line.number-sign.envcharter" },
+            { "match": "\\$\\{[^}]*\\}|\\$[A-Za-z_]\\w*", "name": "variable.other.interpolated.envcharter" },
+            { "match": "[^\\s$<]+|[$<]", "name": "string.unquoted.envcharter" }
+          ]
+        }
+      }
+    }
+  ]
+}

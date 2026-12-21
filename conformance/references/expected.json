@@ -1,0 +1,44 @@
+[
+  {
+    "code": "E-REF",
+    "file": "web/ui.spec.env",
+    "line": 9,
+    "key": "GONE"
+  },
+  {
+    "code": "W-REF",
+    "file": "web/ui.spec.env",
+    "line": 11,
+    "key": "UNKNOWN"
+  },
+  {
+    "code": "E-SAME",
+    "file": "web/ui.env",
+    "line": 1,
+    "key": "DB_PASSWORD"
+  },
+  {
+    "code": "E-SAME",
+    "file": "web/ui.env",
+    "line": 3,
+    "key": "OTHER_URL"
+  },
+  {
+    "code": "E-DIFF",
+    "file": "web/ui.env",
+    "line": 4,
+    "key": "SESSION_SECRET"
+  },
+  {
+    "code": "E-SAME",
+    "file": "web/ui.env",
+    "line": 5,
+    "key": "GONE"
+  },
+  {
+    "code": "E-SAME",
+    "file": "web/ui.env",
+    "line": 6,
+    "key": "UNKNOWN"
+  }
+]

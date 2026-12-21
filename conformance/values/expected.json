@@ -1,0 +1,86 @@
+[
+  {
+    "code": "E-TYPE",
+    "file": "app.env",
+    "line": 1,
+    "key": "PORT"
+  },
+  {
+    "code": "E-TYPE",
+    "file": "app.env",
+    "line": 2,
+    "key": "RATIO"
+  },
+  {
+    "code": "E-TYPE",
+    "file": "app.env",
+    "line": 3,
+    "key": "DEBUG"
+  },
+  {
+    "code": "E-TYPE",
+    "file": "app.env",
+    "line": 4,
+    "key": "CONTACT"
+  },
+  {
+    "code": "E-TYPE",
+    "file": "app.env",
+    "line": 5,
+    "key": "CALLBACK"
+  },
+  {
+    "code": "E-TYPE",
+    "file": "app.env",
+    "line": 6,
+    "key": "ORIGIN"
+  },
+  {
+    "code": "E-TYPE",
+    "file": "app.env",
+    "line": 7,
+    "key": "DATA_DIR"
+  },
+  {
+    "code": "E-ONE-OF",
+    "file": "app.env",
+    "line": 8,
+    "key": "LOG_LEVEL"
+  },
+  {
+    "code": "E-LEN",
+    "file": "app.env",
+    "line": 9,
+    "key": "CODE"
+  },
+  {
+    "code": "E-POLICY",
+    "file": "app.env",
+    "line": 9,
+    "key": "CODE"
+  },
+  {
+    "code": "E-LEN",
+    "file": "app.env",
+    "line": 10,
+    "key": "COLOR"
+  },
+  {
+    "code": "E-POLICY",
+    "file": "app.env",
+    "line": 10,
+    "key": "COLOR"
+  },
+  {
+    "code": "E-POLICY",
+    "file": "app.env",
+    "line": 11,
+    "key": "PASSWORD"
+  },
+  {
+    "code": "W-DRIFT",
+    "file": "app.env",
+    "line": 12,
+    "key": "FREE"
+  }
+]

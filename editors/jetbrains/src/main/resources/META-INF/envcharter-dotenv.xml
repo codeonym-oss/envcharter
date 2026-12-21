@@ -1,0 +1,6 @@
+<idea-plugin>
+  <extensions defaultExtensionNs="com.intellij">
+    <!-- Adds names to the file type of the ".env files" plugin, which knows *.env and .env.* -->
+    <fileType name=".env file" patterns="*.env.local;*.env.dev;*.env.development;*.env.test;*.env.testing;*.env.stage;*.env.staging;*.env.prod;*.env.production;*.env.preview;*.env.ci;*.env.docker;*.env.example;*.env.sample;*.env.template;*.env.dist;*.env.default;*.env.defaults;*.env.*.local;*.env.*.example"/>
+  </extensions>
+</idea-plugin>

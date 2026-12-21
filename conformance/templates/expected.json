@@ -1,0 +1,14 @@
+[
+  {
+    "code": "E-TYPE",
+    "file": ".env",
+    "line": 1,
+    "key": "PORT"
+  },
+  {
+    "code": "E-TYPE",
+    "file": "ui.env.local",
+    "line": 1,
+    "key": "PORT"
+  }
+]

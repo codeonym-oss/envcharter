@@ -1,0 +1,24 @@
+{
+  "scopeName": "envcharter.injection",
+  "injectionSelector": "L:source.dotenv, L:source.envcharter",
+  "patterns": [
+    {
+      "begin": "^\\s*(#)\\s*(@env(?:-file)?)(?=\\s|$)",
+      "end": "$",
+      "beginCaptures": { "1": { "name": "comment.line.number-sign.envcharter" }, "2": { "name": "keyword.other.directive.envcharter" } },
+      "name": "meta.directive.envcharter",
+      "patterns": [
+        {
+          "match": "([a-z][a-z-]*)(=)(\\S*)",
+          "captures": {
+            "1": { "name": "entity.other.attribute-name.envcharter" },
+            "2": { "name": "keyword.operator.assignment.envcharter" },
+            "3": { "name": "string.unquoted.directive.envcharter" }
+          }
+        },
+        { "match": "\\b(nullable|user-supplied|fixed)\\b", "name": "storage.modifier.envcharter" }
+      ]
+    },
+    { "match": "<CHANGE_ME(?::[^>]*)?>", "name": "keyword.control.placeholder.envcharter" }
+  ]
+}

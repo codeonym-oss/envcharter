@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in envcharter doesn't work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove real secrets from everything you paste here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The smallest spec and env file that show the problem, with made-up values.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [Command line, VS Code, JetBrains IDE, Another editor]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: envcharter version, editor version and OS
+      placeholder: envcharter 0.1.0, VS Code 1.144, Ubuntu 24.04
+    validations:
+      required: true

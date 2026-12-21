@@ -1,0 +1,22 @@
+[
+  {
+    "code": "E-NOFILE",
+    "file": "ui.base.env"
+  },
+  {
+    "code": "E-LAYER",
+    "file": "ui.prod.spec.env",
+    "line": 3,
+    "key": "PORT"
+  },
+  {
+    "code": "E-LAYER",
+    "file": "ui.prod.spec.env",
+    "line": 6,
+    "key": "TOKEN"
+  },
+  {
+    "code": "E-NOFILE",
+    "file": "ui.prod.env"
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "code": "E-PARSE",
+    "file": "app.env",
+    "line": 1,
+    "key": "A"
+  },
+  {
+    "code": "E-PARSE",
+    "file": "app.env",
+    "line": 3,
+    "key": "C"
+  },
+  {
+    "code": "E-PARSE",
+    "file": "app.env",
+    "line": 6,
+    "key": "F"
+  },
+  {
+    "code": "E-PARSE",
+    "file": "app.env",
+    "line": 7,
+    "key": "G"
+  },
+  {
+    "code": "W-SYNTAX",
+    "file": "app.env",
+    "line": 11
+  },
+  {
+    "code": "W-DUPLICATE",
+    "file": "app.env",
+    "line": 13,
+    "key": "K"
+  },
+  {
+    "code": "E-PARSE",
+    "file": "app.env",
+    "line": 14,
+    "key": "L"
+  },
+  {
+    "code": "E-PARSE",
+    "file": "app.env",
+    "line": 17,
+    "key": "M"
+  }
+]

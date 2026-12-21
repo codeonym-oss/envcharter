@@ -1,0 +1,10 @@
+/bin/
+/dist/
+node_modules/
+/editors/vscode/bin/
+/editors/vscode/dist/
+/editors/vscode/.vscode-test/
+/editors/jetbrains/build/
+/editors/jetbrains/.gradle/
+/editors/jetbrains/.kotlin/
+/editors/jetbrains/.intellijPlatform/
