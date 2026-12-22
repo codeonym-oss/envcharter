@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1](https://github.com/codeonym-oss/envcharter/compare/v0.1.0...v0.1.1) (2026-12-22)
+
+
+### Documentation
+
+* add the documentation site, a logo and a demo ([#17](https://github.com/codeonym-oss/envcharter/issues/17)) ([662a90c](https://github.com/codeonym-oss/envcharter/commit/662a90c542623d66b837c59140b16ba2d7abf95c))
+* install the VS Code extension from the Marketplace ([#12](https://github.com/codeonym-oss/envcharter/issues/12)) ([cbcdb79](https://github.com/codeonym-oss/envcharter/commit/cbcdb7927107af6bf992fea09668a00b65a4585d))
+
 ## 0.1.0 (2026-12-21)
 
 
