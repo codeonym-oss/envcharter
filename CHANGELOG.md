@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.3](https://github.com/codeonym-oss/envcharter/compare/v0.1.2...v0.1.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* name envcharter once in JetBrains messages and drop calls marked for removal ([#24](https://github.com/codeonym-oss/envcharter/issues/24)) ([a6ccb75](https://github.com/codeonym-oss/envcharter/commit/a6ccb756b43b071a47e2904170804503045d22ea)), closes [#23](https://github.com/codeonym-oss/envcharter/issues/23)
+
+
+### Documentation
+
+* install the JetBrains plugin from the Marketplace ([#22](https://github.com/codeonym-oss/envcharter/issues/22)) ([2650b65](https://github.com/codeonym-oss/envcharter/commit/2650b655da2c56d0571a219cd31caf7132cc47ec))
+
 ## [0.1.2](https://github.com/codeonym-oss/envcharter/compare/v0.1.1...v0.1.2) (2026-12-22)
 
 
