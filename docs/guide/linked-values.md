@@ -49,7 +49,15 @@ you free to change the host or the database name.
 Always write `same-as` on the copy. The source does not know who copies it, so a new service that needs the password is
 one more line in its own spec, and nothing else changes.
 
-Point every copy **directly at the source**, not at another copy.
+A copy can have copies of its own. When a worker needs the same connection string as the API, copy the whole value:
+
+```env
+# worker.spec.env
+# @env same-as=api.env:DATABASE_URL
+DATABASE_URL=<CHANGE_ME>
+```
+
+A rotation of the password then changes `api.env`, and `worker.env` with it.
 
 ## Must be different
 

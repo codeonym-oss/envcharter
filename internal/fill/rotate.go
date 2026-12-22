@@ -91,22 +91,21 @@ func (w *Workspace) Rotate(env, key string) (*Rotation, error) {
 				if real.Get(e.Key) != e || (path == env && e.Key == key) || e.Value == "" || e.HasToken() {
 					continue
 				}
-				declared := sd.Get(e.Key)
-				if declared == nil || declared.Directive.SameAs == "" || !w.leadsTo(place{path, e.Key}, place{env, key}) {
+				s, copied, err := w.follow(place{path, e.Key}, place{env, key}, swap{old, next}, maxChain)
+				if err != nil {
+					return nil, err
+				}
+				if !copied {
 					if len(old) >= 8 && strings.Contains(e.Value, old) {
 						r.Undeclared = append(r.Undeclared, Change{File: path, Key: e.Key})
 					}
 					continue
 				}
-				value, ok := replaceSecret(declared, e.Value, old, next)
-				if !ok {
-					return nil, fmt.Errorf("%s in %s does not hold the current value of %s, so nothing was rotated: run check first", e.Key, path, key)
-				}
 				f, err := w.openEnv(path, sd)
 				if err != nil {
 					return nil, err
 				}
-				edits = append(edits, edit{f, e.Key, value})
+				edits = append(edits, edit{f, e.Key, s.next})
 				r.Changes = append(r.Changes, Change{path, e.Key, "updated"})
 			}
 		}
@@ -137,23 +136,56 @@ func (w *Workspace) openEnv(path string, spec *contract.Document) (*File, error)
 	return f, nil
 }
 
-// leadsTo follows same-as from one key, through other copies, to another.
-func (w *Workspace) leadsTo(from, to place) bool {
-	for range 10 { // chains are short, and Lint reports loops
-		spec, doc := w.Project.SpecFor(from.path)
-		if doc == nil || doc.Get(from.key) == nil || doc.Get(from.key).Directive.SameAs == "" {
-			return false
-		}
-		path, key := project.ResolveRef(from.path, doc.Get(from.key).Directive.SameAs)
-		// A variant that does not hold the key reads it from its base file.
-		if real, err := w.Project.Parse(path); path == from.path && err == nil && real.Get(key) == nil {
-			path = project.Target(spec, doc)
-		}
-		if from = (place{path, key}); from == to {
-			return true
+// swap is what a key holds before and after a rotation.
+type swap struct{ old, next string }
+
+const maxChain = 10 // chains are short, and Lint reports loops
+
+// follow says how the rotation of origin changes the key at, which copies it
+// directly or through other copies. Each copy follows its own source: the
+// source of a whole URL is a URL, not the password in it.
+func (w *Workspace) follow(at, origin place, rotated swap, depth int) (s swap, copied bool, err error) {
+	if at == origin {
+		return rotated, true, nil
+	}
+	source, want, ok := w.source(at)
+	if !ok || depth == 0 {
+		return swap{}, false, nil
+	}
+	from, copied, err := w.follow(source, origin, rotated, depth-1)
+	if !copied || err != nil {
+		return swap{}, false, err
+	}
+	// A copy that has no value here still says in its spec what it would hold.
+	value := from.old
+	if want.Embedded() {
+		value = Render(want.Value, from.old)
+	}
+	if real, err := w.Project.Parse(at.path); err == nil {
+		if e := real.Get(at.key); e != nil && e.Value != "" && !e.HasToken() {
+			value = e.Value
 		}
 	}
-	return false
+	next, ok := replaceSecret(want, value, from.old, from.next)
+	if !ok {
+		return swap{}, false, fmt.Errorf("%s in %s does not hold the current value of %s, so nothing was rotated: run check first", at.key, at.path, source.key)
+	}
+	return swap{value, next}, true, nil
+}
+
+// source returns the key that a same-as names, and the spec's entry of the copy.
+func (w *Workspace) source(of place) (place, *contract.Entry, bool) {
+	spec, doc := w.Project.SpecFor(of.path)
+	if doc == nil || doc.Get(of.key) == nil || doc.Get(of.key).Directive.SameAs == "" {
+		return place{}, nil, false
+	}
+	want := doc.Get(of.key)
+	path, key := project.ResolveRef(of.path, want.Directive.SameAs)
+	// A variant that does not hold the key reads it from its base file.
+	if real, err := w.Project.Parse(path); path == of.path && err == nil && real.Get(key) == nil {
+		path = project.Target(spec, doc)
+	}
+	return place{path, key}, want, true
 }
 
 // replaceSecret swaps old for next in a copy. The user, host or database of a

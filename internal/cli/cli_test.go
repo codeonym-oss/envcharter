@@ -2,6 +2,7 @@ package cli
 
 import (
 	"bytes"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -249,6 +250,59 @@ func TestRotate(t *testing.T) {
 	before := read(t, "db.env")
 	run(t, 2, "", "rotate", "db.env:PASS", "--files-only")
 	if read(t, "db.env") != before {
+		t.Error("a refused rotation changed the source")
+	}
+}
+
+// A copy can hold a whole value that itself only contains the secret.
+func TestRotateThroughCopies(t *testing.T) {
+	files := map[string]string{
+		"db.spec.env":     "# @env rotatable=self len=32 policy=alnum\nPASS=<CHANGE_ME>\n",
+		"api.spec.env":    "# @env same-as=db.env:PASS\nURL=postgresql://ui:<CHANGE_ME>@db/app\n",
+		"worker.spec.env": "# @env same-as=api.env:URL\nURL=<CHANGE_ME>\n",
+		"job.spec.env":    "# @env same-as=worker.env:URL\nARGS=--db=<CHANGE_ME>\n",
+	}
+	const url = "URL=postgresql://ui:%s@db/app\n"
+	expect := func(old string) string {
+		t.Helper()
+		pass := strings.TrimSuffix(strings.SplitN(read(t, "db.env"), "PASS=", 2)[1], "\n")
+		if pass == old {
+			t.Error("the secret was not rotated")
+		}
+		want := fmt.Sprintf(url, pass)
+		for file, text := range map[string]string{"worker.env": want, "job.env": "ARGS=--db=" + strings.TrimPrefix(want, "URL=")} {
+			if !strings.HasSuffix(read(t, file), "\n"+text) {
+				t.Errorf("%s does not follow the secret", file)
+			}
+		}
+		return pass
+	}
+
+	setup(t, files)
+	run(t, 0, "", "generate")
+	pass := expect("")
+	out := run(t, 0, "", "rotate", "db.env:PASS")
+	expect(pass)
+	if strings.Count(out, "updated") != 3 {
+		t.Errorf("each copy is updated once:\n%s", out)
+	}
+	run(t, 0, "", "check", "--strict")
+
+	// The file in the middle is not on this machine: its spec says what it would hold.
+	pass = expect("")
+	if err := os.Remove("api.env"); err != nil {
+		t.Fatal(err)
+	}
+	run(t, 0, "", "rotate", "db.env:PASS")
+	pass = expect(pass)
+
+	// A copy in the middle that has drifted stops everything.
+	run(t, 0, "", "generate")
+	if err := os.WriteFile("api.env", []byte(fmt.Sprintf(url, "stale")), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	run(t, 2, "", "rotate", "db.env:PASS")
+	if !strings.Contains(read(t, "db.env"), pass) {
 		t.Error("a refused rotation changed the source")
 	}
 }

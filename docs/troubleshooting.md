@@ -30,8 +30,6 @@ of its own, and link it with [`same-as`](guide/linked-values.md#part-of-a-larger
 `rotate` found a copy that does not match, and changed nothing. Run `envcharter check`: it reports the copy as `E-SAME`.
 Fix it, then rotate again.
 
-Also make sure that the copy's `same-as` names the source itself, and not another copy.
-
 ## The new password does not work
 
 - The program still has the old one: env files are read when it starts. Restart it.
