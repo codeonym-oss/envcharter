@@ -1,6 +1,6 @@
 # The envcharter format, version 1 (draft)
 
-An env file says what the values are. A **spec** says what they must be. This document defines the spec's format, independently of the `envcharter` program. The cases in [`conformance/`](conformance) show the findings each rule produces.
+An env file says what the values are. A **spec** says what they must be. This document defines the spec's format, independently of the `envcharter` program. The cases in [`conformance/`](https://github.com/codeonym-oss/envcharter/tree/main/conformance) show the findings each rule produces.
 
 ## Files
 

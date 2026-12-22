@@ -8,3 +8,5 @@ node_modules/
 /editors/jetbrains/.gradle/
 /editors/jetbrains/.kotlin/
 /editors/jetbrains/.intellijPlatform/
+/docs/_build/
+__pycache__/

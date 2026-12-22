@@ -6,6 +6,7 @@ You need Go 1.26 or later. The editors also need Node 22 with pnpm, and a JDK (G
 make test         # every Go test
 make vscode       # build and package the VS Code extension
 make jetbrains    # build the JetBrains plugin; IDEA_HOME=/opt/pycharm uses an installed IDE
+make docs         # build the docs site into docs/_build/html; needs uv
 ```
 
 | Folder | Owns |
@@ -16,8 +17,11 @@ make jetbrains    # build the JetBrains plugin; IDEA_HOME=/opt/pycharm uses an i
 | `internal/cli`, `internal/lsp` | The two ways in. They hold no rules. |
 | `conformance` | The format's cases: a folder of files, and the findings in `expected.json`. |
 | `editors` | The VS Code extension and the JetBrains plugin. They only start the server and add colors. |
+| `docs` | The site at [docs.codeonym.work](https://docs.codeonym.work/projects/envcharter/), and the specs it shows. |
 
 A change to the format changes `SPEC.md` and a conformance case with it. `go test ./conformance -update` rewrites the expected findings; read the diff.
+
+A new directive, finding or command needs its place in `docs/reference`, and a test fails without it. `docs/tapes/record.sh` records the demo again, with Docker.
 
 Optionally, `pre-commit install --install-hooks` runs the checks of CI's `lint` and `conventions` jobs before each commit and push.
 
