@@ -1,10 +1,7 @@
 package work.codeonym.envcharter
 
-import com.intellij.execution.ExecutionException
 import com.intellij.execution.configurations.GeneralCommandLine
-import com.intellij.execution.configurations.PathEnvironmentVariableUtil
-import com.intellij.ide.plugins.PluginManagerCore
-import com.intellij.openapi.extensions.PluginId
+import com.intellij.openapi.application.PluginPathManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.SystemInfo
 import com.intellij.openapi.vfs.VirtualFile
@@ -14,7 +11,6 @@ import com.intellij.platform.lsp.api.customization.LspCustomization
 import com.intellij.platform.lsp.api.customization.LspSemanticTokensSupport
 import com.intellij.psi.PsiFile
 import com.intellij.util.system.CpuArch
-import java.io.File
 
 internal class EnvcharterLspProvider : LspIntegrationProvider {
     override fun fileOpened(project: Project, file: VirtualFile, clientStarter: LspIntegrationProvider.LspClientStarter) {
@@ -29,7 +25,7 @@ private fun isEnvFile(file: VirtualFile) =
 private class EnvcharterDescriptor(project: Project) : ProjectWideLspClientDescriptor(project, "envcharter") {
     override fun isSupportedFile(file: VirtualFile) = isEnvFile(file)
 
-    override fun createCommandLine() = GeneralCommandLine(server().path, "lsp")
+    override fun createCommandLine() = GeneralCommandLine(server(), "lsp")
 
     // The .env files plugin colors keys and values; the server adds the directives.
     override val lspCustomization = object : LspCustomization() {
@@ -40,17 +36,15 @@ private class EnvcharterDescriptor(project: Project) : ProjectWideLspClientDescr
 }
 
 /** The bundled program for this machine, else the one on PATH. */
-private fun server(): File {
+private fun server(): String {
     val os = if (SystemInfo.isWindows) "windows" else if (SystemInfo.isMac) "darwin" else "linux"
     val arch = if (CpuArch.isArm64()) "arm64" else "amd64"
     val suffix = if (SystemInfo.isWindows) ".exe" else ""
-    val plugin = PluginManagerCore.getPlugin(PluginId.getId("work.codeonym.envcharter"))
-    val bundled = plugin?.pluginPath?.resolve("bin/envcharter-$os-$arch$suffix")?.toFile()
+    val bundled = PluginPathManager.getPluginResource(EnvcharterLspProvider::class.java, "bin/envcharter-$os-$arch$suffix")
     if (bundled != null && bundled.isFile) {
         // Installing from a zip drops the executable bit.
         if (!bundled.canExecute()) bundled.setExecutable(true)
-        return bundled
+        return bundled.path
     }
-    return PathEnvironmentVariableUtil.findInPath("envcharter$suffix")
-        ?: throw ExecutionException("This build has no envcharter program for $os-$arch, and there is none on PATH")
+    return "envcharter$suffix"
 }

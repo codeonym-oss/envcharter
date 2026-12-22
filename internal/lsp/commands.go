@@ -99,7 +99,7 @@ func (s *server) execute(raw json.RawMessage) (any, error) {
 			text, kind = err.Error(), 1
 		}
 		if text != "" {
-			s.conn.notify("window/showMessage", map[string]any{"type": kind, "message": "envcharter: " + text})
+			s.conn.notify("window/showMessage", map[string]any{"type": kind, "message": text})
 		}
 	}()
 	return nil, nil
