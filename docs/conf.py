@@ -50,5 +50,10 @@ html_theme_options = {
             "url": "https://marketplace.visualstudio.com/items?itemName=codeonym-oss.envcharter",
             "external": True,
         },
+        {
+            "title": "JetBrains",
+            "url": "https://plugins.jetbrains.com/plugin/37594-envcharter",
+            "external": True,
+        },
     ],
 }

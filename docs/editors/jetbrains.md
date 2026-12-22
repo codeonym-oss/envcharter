@@ -5,10 +5,14 @@ includes the program for every platform.
 
 ## Install
 
-1. Download `envcharter-jetbrains-<version>.zip` from the
-   [latest release](https://github.com/codeonym-oss/envcharter/releases/latest). Do not unpack it.
-2. Open **Settings › Plugins**, click **⚙**, and choose **Install Plugin from Disk…**.
-3. Pick the zip, and restart the IDE if it asks.
+1. Open **Settings › Plugins › Marketplace** and search for `envcharter`.
+2. Click **Install**, and restart the IDE if it asks.
+
+It is also on the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37594-envcharter) website.
+
+Without the Marketplace, download `envcharter-jetbrains-<version>.zip` from the
+[latest release](https://github.com/codeonym-oss/envcharter/releases/latest). Do not unpack it. In
+**Settings › Plugins**, click **⚙**, choose **Install Plugin from Disk…**, and pick the zip.
 
 For colors on keys and values, also install the *.env files support* plugin. envcharter works with or without it.
 

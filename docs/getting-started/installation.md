@@ -17,9 +17,8 @@ code --install-extension codeonym-oss.envcharter
 :::
 
 :::{tab-item} JetBrains IDEs
-Download `envcharter-jetbrains-<version>.zip` from the
-[latest release](https://github.com/codeonym-oss/envcharter/releases/latest). Then open **Settings › Plugins**, click
-**⚙**, and choose **Install Plugin from Disk…**. It needs version 2026.2 or later.
+Install [envcharter](https://plugins.jetbrains.com/plugin/37594-envcharter) from the Marketplace,
+or search for `envcharter` in **Settings › Plugins › Marketplace**. The program is included. It needs version 2026.2 or later.
 :::
 
 :::{tab-item} Others
