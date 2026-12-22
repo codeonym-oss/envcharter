@@ -56,12 +56,14 @@ STRIPE_KEY=<CHANGE_ME:stripe-dashboard>
 code --install-extension codeonym-oss.envcharter
 ```
 
+**JetBrains IDEs** (2026.2 or later): install [envcharter](https://plugins.jetbrains.com/plugin/37594-envcharter) from the Marketplace. The program is included.
+
 **Everything else** is in the [latest release](https://github.com/codeonym-oss/envcharter/releases/latest):
 
 | File | Install |
 |---|---|
 | `envcharter-<os>-<arch>` | The command line. Put it on your `PATH` as `envcharter`, and make it executable. |
-| `envcharter-jetbrains-<version>.zip` | JetBrains IDEs: Settings, Plugins, ⚙, "Install Plugin from Disk". |
+| `envcharter-jetbrains-<version>.zip` | JetBrains IDEs without the Marketplace: Settings, Plugins, ⚙, "Install Plugin from Disk". |
 | `envcharter-<platform>.vsix` | VS Code without the Marketplace: `code --install-extension <file>`. |
 
 Or build the program with Go 1.26 or later:
