@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/codeonym-oss/envcharter/compare/v0.1.1...v0.1.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* rotate a secret through copies of the values that contain it ([#19](https://github.com/codeonym-oss/envcharter/issues/19)) ([b646b0b](https://github.com/codeonym-oss/envcharter/commit/b646b0b09f019ad0e6e81349f8c5596adfaed9c4))
+
 ## [0.1.1](https://github.com/codeonym-oss/envcharter/compare/v0.1.0...v0.1.1) (2026-12-22)
 
 
