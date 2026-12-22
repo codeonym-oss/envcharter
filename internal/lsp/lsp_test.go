@@ -272,7 +272,8 @@ func TestLenses(t *testing.T) {
 		t.Errorf("%+v", p)
 	}
 	c.conn.send(map[string]any{"id": m.ID, "result": map[string]any{"applied": true}})
-	if text := string(c.next("window/showMessage").Params); !strings.Contains(text, "2 place(s)") || strings.Contains(text, a[0].NewText[5:]) {
+	// The editor puts the server's name in front of the message.
+	if text := string(c.next("window/showMessage").Params); !strings.Contains(text, "2 place(s)") || strings.Contains(text, "envcharter") || strings.Contains(text, a[0].NewText[5:]) {
 		t.Error(text)
 	}
 }
