@@ -1,0 +1,4 @@
+# Env files hold secrets. Specs do not.
+*.env
+*.env.*
+!*.spec.env

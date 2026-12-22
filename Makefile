@@ -2,7 +2,7 @@ VERSION ?= $(shell cat VERSION)
 GO_BUILD = CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=$(VERSION)"
 PLATFORMS = linux-amd64 linux-arm64 darwin-amd64 darwin-arm64 windows-amd64 windows-arm64
 
-.PHONY: build test binaries vscode vsix jetbrains clean
+.PHONY: build test binaries vscode vsix jetbrains docs clean
 
 build:
 	$(GO_BUILD) -o bin/envcharter ./cmd/envcharter
@@ -42,5 +42,10 @@ vsix: binaries
 jetbrains: binaries
 	cd editors/jetbrains && ./gradlew $(if $(IDEA_HOME),-PideaHome=$(IDEA_HOME)) buildPlugin
 
+# The docs site, in docs/_build/html.
+docs:
+	uv run --no-project --python 3.13 --with-requirements docs/requirements.txt \
+		sphinx-build -W --keep-going -b dirhtml docs docs/_build/html
+
 clean:
-	rm -rf bin dist editors/vscode/bin editors/vscode/dist editors/jetbrains/build
+	rm -rf bin dist docs/_build editors/vscode/bin editors/vscode/dist editors/jetbrains/build
