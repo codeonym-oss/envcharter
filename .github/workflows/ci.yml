@@ -80,8 +80,12 @@ jobs:
     needs: [lint, test, vscode, jetbrains, build-check]
     runs-on: ubuntu-latest
     steps:
+      # Anything but success fails: a job no runner picked up is neither failed nor cancelled.
       - name: All CI jobs passed
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
         run: |
-          if [[ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}" == "true" ]]; then
+          echo "$RESULTS"
+          jq -e 'length > 0 and all(. == "success")' <<< "$RESULTS" || {
             echo "::error::A required CI job did not succeed"; exit 1
-          fi
+          }

@@ -23,6 +23,12 @@ updates:
     groups:
       vscode:
         patterns: ["*"]
+    # The types follow the oldest VS Code the extension supports (engines.vscode) and the Node it
+    # runs on, not the newest release.
+    ignore:
+      - dependency-name: "@types/vscode"
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: build
       include: scope
